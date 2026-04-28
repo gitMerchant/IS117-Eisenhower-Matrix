@@ -1,0 +1,179 @@
+<!doctype html>
+<!-- DEVELOPER: Samuel Olagoke, IS117-002, Spring 2026 -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Eisenhower Matrix | TaskMaster</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="interior-page d-flex flex-column min-vh-100">
+  <nav class="navbar navbar-expand-lg navbar-dark sticky-top site-navbar">
+    <div class="container">
+      <a class="navbar-brand fw-semibold" href="index.html">TaskMaster</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#siteNav" aria-controls="siteNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="siteNav">
+        <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center gap-lg-2">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle active" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Planner Pages</a>
+            <ul class="dropdown-menu dropdown-menu-end">
+              <li><a class="dropdown-item active" aria-current="page" href="matrix.html">Eisenhower Matrix</a></li>
+              <li><a class="dropdown-item" href="summary.html">Task Summary</a></li>
+              <li><a class="dropdown-item" href="daily-summary.html">Daily Summary</a></li>
+              <li><a class="dropdown-item" href="archive.html">Archive</a></li>
+              <li><a class="dropdown-item" href="contact.html">Contact</a></li>
+              <li><a class="dropdown-item" href="contact-form.html">Support Form</a></li>
+              <li><a class="dropdown-item" href="page.html">Project Overview</a></li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main class="flex-grow-1 py-4 py-lg-5">
+    <div class="container">
+      <section class="page-hero mb-4 mb-lg-5">
+        <div class="row g-4 align-items-center">
+          <div class="col-lg-7">
+            <span class="eyebrow">Priority Planner</span>
+            <h1 class="display-5 fw-bold mt-3">Organize every task by urgency and importance.</h1>
+            <p class="lead text-secondary mb-0">Use the matrix below to sort assignments, errands, and study goals into the four classic Eisenhower categories. TaskMaster keeps your choices saved in local storage so the board is ready when you return.</p>
+          </div>
+          <div class="col-lg-5">
+            <div class="row g-3">
+              <div class="col-sm-6">
+                <a class="quick-link-card h-100" href="summary.html">
+                  <strong>Summary Dashboard</strong>
+                  <span>Review totals, completion rate, and quadrant counts.</span>
+                </a>
+              </div>
+              <div class="col-sm-6">
+                <a class="quick-link-card h-100" href="daily-summary.html">
+                  <strong>Daily Notes</strong>
+                  <span>Track reflections and weekly planning notes.</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="row g-4 align-items-start">
+        <div class="col-xl-4">
+          <section class="panel-card h-100">
+            <h2 class="h3 mb-2">Add a New Task</h2>
+            <p class="text-secondary mb-4">Fill in the task details and TaskMaster will place the item in the correct quadrant automatically.</p>
+            <div class="vstack gap-3">
+              <div>
+                <label class="form-label fw-semibold" for="title">Task title</label>
+                <input class="form-control" id="title" placeholder="Finish web development assignment">
+              </div>
+              <div class="row g-3">
+                <div class="col-sm-7">
+                  <label class="form-label fw-semibold" for="estimate">Estimated time</label>
+                  <input class="form-control" id="estimate" placeholder="2" type="number" min="0" step="0.25">
+                </div>
+                <div class="col-sm-5">
+                  <label class="form-label fw-semibold" for="estimateUnit">Unit</label>
+                  <select class="form-select" id="estimateUnit">
+                    <option value="minutes">Minutes</option>
+                    <option value="hours">Hours</option>
+                  </select>
+                </div>
+              </div>
+              <div>
+                <label class="form-label fw-semibold" for="description">Short description</label>
+                <textarea class="form-control" id="description" rows="3" placeholder="Add any notes or context for the task."></textarea>
+              </div>
+              <div class="row g-3">
+                <div class="col-sm-6">
+                  <label class="form-label fw-semibold" for="importance">Importance</label>
+                  <select class="form-select" id="importance">
+                    <option value="important">Important</option>
+                    <option value="not-important">Not important</option>
+                  </select>
+                </div>
+                <div class="col-sm-6">
+                  <label class="form-label fw-semibold" for="urgency">Urgency</label>
+                  <select class="form-select" id="urgency">
+                    <option value="urgent">Urgent</option>
+                    <option value="not-urgent">Not urgent</option>
+                  </select>
+                </div>
+              </div>
+              <button class="btn btn-primary btn-lg" id="addBtn" type="button">Add Task</button>
+            </div>
+          </section>
+        </div>
+
+        <div class="col-xl-8">
+          <section class="panel-card">
+            <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-center gap-3 mb-4">
+              <div>
+                <h2 class="h3 mb-1">Task Board</h2>
+                <p class="text-secondary mb-0">Completed items stay visible in their quadrant so you can review progress without losing context.</p>
+              </div>
+              <div class="d-flex flex-wrap gap-2">
+                <a class="btn btn-outline-dark btn-sm" href="summary.html">Open Summary</a>
+                <a class="btn btn-outline-dark btn-sm" href="archive.html">View Archive</a>
+              </div>
+            </div>
+
+            <div class="matrix-grid">
+              <section class="quadrant-card quadrant-card--urgent-important">
+                <span class="quadrant-kicker">Do First</span>
+                <h3 class="h4">Urgent &amp; Important</h3>
+                <p class="text-secondary small mb-3">Critical tasks that need immediate action.</p>
+                <ul class="task-list list-unstyled mb-0" id="q0"></ul>
+              </section>
+
+              <section class="quadrant-card quadrant-card--important">
+                <span class="quadrant-kicker">Schedule</span>
+                <h3 class="h4">Not Urgent &amp; Important</h3>
+                <p class="text-secondary small mb-3">Important work that deserves planned focus time.</p>
+                <ul class="task-list list-unstyled mb-0" id="q1"></ul>
+              </section>
+
+              <section class="quadrant-card quadrant-card--urgent">
+                <span class="quadrant-kicker">Delegate</span>
+                <h3 class="h4">Urgent &amp; Not Important</h3>
+                <p class="text-secondary small mb-3">Quick items that can be shortened, shared, or streamlined.</p>
+                <ul class="task-list list-unstyled mb-0" id="q2"></ul>
+              </section>
+
+              <section class="quadrant-card quadrant-card--low">
+                <span class="quadrant-kicker">Reduce</span>
+                <h3 class="h4">Not Urgent &amp; Not Important</h3>
+                <p class="text-secondary small mb-3">Low-impact tasks to postpone, trim, or remove.</p>
+                <ul class="task-list list-unstyled mb-0" id="q3"></ul>
+              </section>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer mt-auto py-4">
+    <div class="container d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2">
+      <p class="mb-0">&copy; 2026 TaskMaster. All rights reserved.</p>
+      <div class="d-flex flex-wrap gap-3">
+        <a href="contact.html">Contact</a>
+        <a href="terms.html">Terms of Use</a>
+        <a href="privacy.html">Privacy Policy</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+  <script src="app.js"></script>
+</body>
+</html>
